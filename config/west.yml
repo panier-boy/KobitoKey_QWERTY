@@ -32,6 +32,25 @@ manifest:
     - name: zmk-rgbled-widget  # <-- led
       remote: caksoylar
       revision: v0.3
+
+manifest:
+  remotes:
+    - name: cormoran
+      url-base: https://github.com/cormoran
+  projects:
+    - name: zmk-module-runtime-input-processor
+      remote: cormoran
+      revision: main # or latest commit hash
+    # Below setting required to use unofficial studio custom RPC feature
+    - name: zmk
+      remote: cormoran
+      revision: v0.3+custom-studio-protocol
+      import:
+        file: app/west.yml
+    # Persistent settings storage backend used by this module
+    - name: zmk-feature-custom-settings
+      remote: cormoran
+      revision: main
       
   self:
     path: config
